@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقعك الحالي</title>
+</head>
+<body style="text-align:center;font-family:Arial">
+<h2>اضغط لمعرفة موقعك</h2>
+<button onclick="getLocation()">اضغط هنا</button>
+<p id="result"></p>
+
+<script>
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition);
+  } else {
+    alert("المتصفح لا يدعم تحديد الموقع");
+  }
+}
+
+function showPosition(position) {
+  document.getElementById("result").innerHTML =
+    "Latitude: " + position.coords.latitude +
+    "<br>Longitude: " + position.coords.longitude +
+    "<br><a href='https://www.google.com/maps?q=" 
+    + position.coords.latitude + "," 
+    + position.coords.longitude + "' target='_blank'>افتح في Google Maps</a>";
+}
+</script>
+</body>
+</html>
